@@ -1,0 +1,24 @@
+{
+  "name": "lamma-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Lamma API: events, registrations, waitlists, teams, organizers and admin",
+  "scripts": {
+    "dev": "node --watch --disable-warning=ExperimentalWarning --env-file-if-exists=.env src/index.js",
+    "start": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env src/index.js",
+    "seed": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env src/seed.js",
+    "test": "node scripts/smoke.mjs",
+    "setup": "node scripts/setup.js",
+    "reset-db": "node scripts/reset-db.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

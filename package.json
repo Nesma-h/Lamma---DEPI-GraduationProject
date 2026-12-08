@@ -1,0 +1,17 @@
+{
+  "name": "lamma",
+  "private": true,
+  "version": "1.0.0",
+  "description": "لمّة: منصة فعاليات تقنية (React + Node.js)",
+  "scripts": {
+    "setup": "npm install --prefix server && npm install --prefix client && node server/scripts/setup.js",
+    "dev": "node dev.mjs",
+    "build": "npm run build --prefix client",
+    "start": "npm run build && npm start --prefix server",
+    "reset-db": "node server/scripts/reset-db.js",
+    "smoke": "node server/scripts/smoke.mjs"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}
