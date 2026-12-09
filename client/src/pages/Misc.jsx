@@ -37,7 +37,7 @@ export function About() {
       <span className="org-kicker">{L('عن لمّة', 'ABOUT')}</span>
       <h1 className="ttl" style={{ maxWidth: '18ch' }}>{L('مكان واحد للفعاليات التقنية في مصر، والناس اللي رايحة معاك', 'One place for tech events in Egypt, and the people going with you')}<Spark /></h1>
       <div className="about-grid">{items.map(([h, p]) => <div key={h} className="panel"><h3>{h}</h3><p className="mute" style={{ marginTop: 6 }}>{p}</p></div>)}</div>
-      <p className="small mute" style={{ marginTop: 24 }}>{L('الهاكاثونز اللي من برّه بنجيبها من Devpost وKaggle وEventbrite، وبتفتح على مواقعها الأصلية للتسجيل.', 'Outside hackathons come from Devpost, Kaggle and Eventbrite and open on their original sites for sign-up.')}</p>
+      <p className="small mute" style={{ marginTop: 24 }}>{L('الهاكاثونز اللي من برّه بنجيبها من Devpost وKaggle، وبتفتح على مواقعها الأصلية للتسجيل.', 'Outside hackathons come from Devpost and Kaggle and open on their original sites for sign-up.')}</p>
       <div className="acts"><Link className="btn mat" to="/">{L('ابدأ اكتشف', 'Start exploring')}</Link><Link className="btn ghost" to="/for-organizers">{L('عايز تنظّم؟', 'Want to organize?')}</Link></div>
     </div></section>
   );

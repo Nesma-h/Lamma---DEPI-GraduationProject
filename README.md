@@ -106,8 +106,6 @@ From **the admin dashboard, Overview, event sources**:
 
 Imported events open on their own site for registration. To refresh Devpost automatically every few hours, set something like `IMPORT_EVERY_HOURS=12` in `server/.env`.
 
-> The Eventbrite importer also exists on the server (`server/src/importers.js`) and its variables are in `server/.env`, but it is not offered as a source in the admin dashboard, so there is no import button for it.
-
 ---
 
 ## API integration
@@ -118,12 +116,11 @@ Every outside call runs on the server, and the keys stay in `server/.env`, so th
 |---|---|---|---|
 | Devpost | importing open and upcoming hackathons | `importDevpost()` in `server/src/importers.js` | none |
 | Kaggle | importing data competitions | `importKaggle()` in `server/src/importers.js` | `KAGGLE_USERNAME`, `KAGGLE_KEY`, sent as Basic auth |
-| Eventbrite | importing one organization's events (server side only, no button in the dashboard) | `importEventbrite()` in `server/src/importers.js` | `EVENTBRITE_TOKEN`, sent as Bearer, plus `EVENTBRITE_ORG_IDS` |
 | Gemini | plain-language search, filling the event form from a post, rating summaries, team fit | `gemini()` in `server/src/ai.js` | `GEMINI_API_KEY`, and `GEMINI_MODEL` if you want a different model |
 
 How it is wired, in short:
 
-- The three importers share `getJSON()`, which sends a 20 second timeout and throws with the real status when a call fails, and `upsert()`, which matches on source and external id, so importing the same source twice never duplicates events.
+- The two importers share `getJSON()`, which sends a 20 second timeout and throws with the real status when a call fails, and `upsert()`, which matches on source and external id, so importing the same source twice never duplicates events.
 - Every import run is written to the `import_runs` table and shown on the admin dashboard, with the number of events added and updated, or the error message.
 - Each Gemini feature has a fallback except filling the form from a post: search falls back to a keyword dictionary, the rating summary to three built-in points, and the team sentence to a template. The form fill answers 503 when no key is set, and the form says AI is not set up.
 - There is no payment provider, no email or SMS service, no outside sign-in provider and no map service. Imported events cannot be booked inside Lamma: the server asks people to register on the event's own site.
@@ -177,7 +174,7 @@ Lamma---DEPI-GraduationProject/
    │  ├─ db.js             the tables
    │  ├─ logic.js          waiting list, booking, team chemistry, reliability
    │  ├─ ai.js             Gemini plus the simple fallback
-   │  ├─ importers.js      Devpost / Kaggle / Eventbrite
+   │  ├─ importers.js      Devpost / Kaggle
    │  └─ seed.js           the admin account and the demo data
    └─ scripts/             setup, reset-db, smoke
 ```

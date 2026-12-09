@@ -73,7 +73,7 @@ export default function EventList({ items, loading, filters, setFilters, hot, se
           {meta && Object.entries(meta.CITIES).map(([k, v]) => <button key={k} type="button" className="chip" aria-pressed={f.city === k} onClick={() => set({ city: k })}>{tx(v)}</button>)}
         </div></div>
         {showSource && <div className="row"><span className="small mute">{L('المصدر', 'Source')}</span><div className="chiprow">
-          {[['all', L('الكل', 'All')], ['local', L('منشورة على لمّة', 'Posted on Lamma')], ['devpost', 'Devpost'], ['kaggle', 'Kaggle'], ['eventbrite', 'Eventbrite']].map(([v, l]) => <button key={v} type="button" className="chip" aria-pressed={f.source === v} onClick={() => set({ source: v })}>{l}</button>)}
+          {[['all', L('الكل', 'All')], ['local', L('منشورة على لمّة', 'Posted on Lamma')], ['devpost', 'Devpost'], ['kaggle', 'Kaggle']].map(([v, l]) => <button key={v} type="button" className="chip" aria-pressed={f.source === v} onClick={() => set({ source: v })}>{l}</button>)}
         </div></div>}
         {nf > 0 && <button type="button" className="lnk" onClick={() => setFilters({ ...EMPTY_FILTERS, type: f.type, _open: true })}>{L('امسح الفلاتر', 'Clear filters')}</button>}
       </div>

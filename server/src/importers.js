@@ -106,34 +106,9 @@ export async function importKaggle() {
   return { added, updated };
 }
 
-export async function importEventbrite() {
-  const token = process.env.EVENTBRITE_TOKEN;
-  const orgs = (process.env.EVENTBRITE_ORG_IDS || '').split(',').map((s) => s.trim()).filter(Boolean);
-  if (!token || !orgs.length) throw new Error('Set EVENTBRITE_TOKEN and EVENTBRITE_ORG_IDS (comma separated) in server/.env.');
-  let added = 0, updated = 0;
-  for (const org of orgs) {
-    const data = await getJSON(`https://www.eventbriteapi.com/v3/organizations/${encodeURIComponent(org)}/events/?status=live&expand=venue,organizer`, { Authorization: `Bearer ${token}` });
-    tx(() => {
-      for (const ev of data.events || []) {
-        const city = String(ev.venue?.address?.city || '').toLowerCase();
-        const res = upsert({
-          source: 'eventbrite', external_id: String(ev.id), type: /hack/i.test(ev.name?.text) ? 'hack' : /workshop|ورشة/i.test(ev.name?.text) ? 'work' : 'talk',
-          title: String(ev.name?.text || 'Event').slice(0, 160), description: String(ev.description?.text || ev.summary || '').slice(0, 1500),
-          tags: guessTags(`${ev.name?.text} ${ev.summary}`), city: ev.online_event ? 'onl' : city.includes('alex') ? 'alx' : city.includes('giza') ? 'giz' : 'cai',
-          venue: ev.venue?.name || (ev.online_event ? 'Online' : ''), start_at: ev.start?.utc, end_at: ev.end?.utc, capacity: ev.capacity || 1000,
-          external_url: ev.url, image_url: ev.logo?.url || null, org_name: ev.organizer?.name || 'Eventbrite', tracks: [],
-        });
-        res === 'added' ? added++ : updated++;
-      }
-    });
-  }
-  return { added, updated };
-}
-
 export const IMPORTERS = {
   devpost: { run: importDevpost, ready: () => true, needs: null },
   kaggle: { run: importKaggle, ready: () => !!(process.env.KAGGLE_USERNAME && process.env.KAGGLE_KEY), needs: 'KAGGLE_USERNAME, KAGGLE_KEY' },
-  eventbrite: { run: importEventbrite, ready: () => !!(process.env.EVENTBRITE_TOKEN && process.env.EVENTBRITE_ORG_IDS), needs: 'EVENTBRITE_TOKEN, EVENTBRITE_ORG_IDS' },
 };
 
 export async function runImport(source) {

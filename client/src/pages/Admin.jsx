@@ -32,8 +32,7 @@ function Overview({ ov, reload }) {
         <h3>{L('مصادر الفعاليات', 'Event sources')}</h3>
         <p className="small mute" style={{ margin: '4px 0 12px' }}>{L('بنجيب الهاكاثونز والمسابقات من مواقع تانية عشان الناس تلاقي كل حاجة في مكان واحد. الفعاليات دي بتفتح على موقعها الأصلي للتسجيل.', 'We pull hackathons and competitions from other sites so people find everything in one place. These open on their original site for sign-up.')}</p>
         <div className="sources">
-          {/* Eventbrite is not listed as an event source here; its importer is unchanged on the server. */}
-          {Object.entries(ov.sources).filter(([k]) => k !== 'eventbrite').map(([k, s]) => (
+          {Object.entries(ov.sources).map(([k, s]) => (
             <div key={k} className="source">
               <div><b>{tx(SOURCES[k])}</b>
                 <p className="small mute">{s.last ? (s.last.ok ? L(`آخر مرة ${relTime(s.last.created_at, ar)}: +${s.last.added} جديد، ${s.last.updated} اتحدّث`, `Last run ${relTime(s.last.created_at, ar)}: +${s.last.added} new, ${s.last.updated} updated`) : L(`آخر محاولة فشلت: ${s.last.message}`, `Last run failed: ${s.last.message}`)) : L('لسه ماتشغّلش', 'Never run')}</p>
@@ -167,7 +166,7 @@ function Events() {
     <div className="panel">
       <div className="sec-head">
         <h3>{L('كل الفعاليات', 'All events')} {items && <small className="mute">({items.length})</small>}</h3>
-        <div className="chiprow">{['all', 'local', 'devpost', 'kaggle', 'eventbrite'].map((s) => <button key={s} type="button" className={`mini ${src === s ? 'on' : ''}`} onClick={() => setSrc(s)}>{s === 'all' ? L('الكل', 'All') : tx(SOURCES[s])}</button>)}</div>
+        <div className="chiprow">{['all', 'local', 'devpost', 'kaggle'].map((s) => <button key={s} type="button" className={`mini ${src === s ? 'on' : ''}`} onClick={() => setSrc(s)}>{s === 'all' ? L('الكل', 'All') : tx(SOURCES[s])}</button>)}</div>
       </div>
       {!items ? <Loading /> : (
         <div className="scroll"><table className="stack">

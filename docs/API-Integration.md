@@ -4,7 +4,7 @@ This document explains every outside service the project talks to, where that ca
 
 Two groups of integrations:
 
-- **Event sources** (`server/src/importers.js`): Devpost, Kaggle and Eventbrite. The server pulls events from them into the `events` table, and people register for those events on the source's own site.
+- **Event sources** (`server/src/importers.js`): Devpost and Kaggle. The server pulls events from them into the `events` table, and people register for those events on the source's own site.
 - **Gemini** (`server/src/ai.js`): natural-language search, filling the event form from a pasted announcement, rating summaries, and the "why this person fits" sentence.
 
 All of it runs on the server. The browser never calls a third party directly, so no key ever reaches the client. Keys are read from `server/.env`, which is in `.gitignore`, and `server/.env.example` lists every variable with a comment.
@@ -13,12 +13,11 @@ All of it runs on the server. The browser never calls a third party directly, so
 |---|---|---|---|---|
 | Devpost | `importDevpost` in `server/src/importers.js` | `POST /api/admin/import/devpost` and the optional timer in `server/src/index.js` | none | none |
 | Kaggle | `importKaggle` in `server/src/importers.js` | `POST /api/admin/import/kaggle` | HTTP Basic, base64 of `username:key` | `KAGGLE_USERNAME`, `KAGGLE_KEY` |
-| Eventbrite | `importEventbrite` in `server/src/importers.js` | `POST /api/admin/import/eventbrite` | Bearer token | `EVENTBRITE_TOKEN`, `EVENTBRITE_ORG_IDS` |
 | Gemini | `gemini()` in `server/src/ai.js` | four features, listed below | `x-goog-api-key` header | `GEMINI_API_KEY`, `GEMINI_MODEL` |
 
 ## How a call is made
 
-The three event sources share one helper, `getJSON(url, headers, timeoutMs)` in `server/src/importers.js`:
+The two event sources share one helper, `getJSON(url, headers, timeoutMs)` in `server/src/importers.js`:
 
 - it sets a `User-Agent` of `Mozilla/5.0 (compatible; LammaEventsBot/1.0)` and `Accept: application/json`;
 - it aborts the request after 20 seconds using an `AbortController`;
@@ -43,13 +42,6 @@ Each run is recorded in the `import_runs` table by `runImport()`, with the sourc
 - **Key:** `KAGGLE_USERNAME` and `KAGGLE_KEY`, from kaggle.com → Settings → API → Create New Token. The importer builds `Basic base64(username:key)` and sends it in the `Authorization` header.
 - **What is stored:** type `hack`, city `onl`, venue `Kaggle`, the deadline as the end date, the reward and description in the text, the tags through the keyword map, and the competition URL as `external_url`. Competitions whose deadline is missing or already past are skipped.
 - **If the key is missing:** the importer throws before making any request, with the message that says which two variables to set. `IMPORTERS.kaggle.ready()` in `server/src/importers.js` returns false in that case, so the admin overview marks the source as not ready.
-
-## Eventbrite
-
-- **Endpoint:** `GET https://www.eventbriteapi.com/v3/organizations/{org_id}/events/?status=live&expand=venue,organizer`, once per organization id in `EVENTBRITE_ORG_IDS` (comma separated).
-- **Key:** `EVENTBRITE_TOKEN`, a private token from eventbrite.com/platform, sent as `Authorization: Bearer`.
-- **What is stored:** the type is guessed from the event name (hackathon, workshop, otherwise talk), the city from the venue address (`alx`, `giz`, `cai`, or `onl` for online events), the times from `start.utc` and `end.utc`, and the logo as the image.
-- **Current state:** the importer exists and runs on the server, but it is not offered as a source in the admin dashboard. `client/src/pages/Admin.jsx` filters `eventbrite` out of the sources list, so there is no button for it, while `POST /api/admin/import/eventbrite` still accepts the source and imported Eventbrite events still appear on the site and can be filtered by source. This is a product decision, not a broken integration.
 
 ## Gemini
 
@@ -94,5 +86,4 @@ So a reviewer does not go looking for it:
 | `GEMINI_API_KEY` | Gemini features | No. Without it the site works with the fallbacks above |
 | `GEMINI_MODEL` | Gemini | No, defaults to `gemini-2.5-flash` |
 | `KAGGLE_USERNAME`, `KAGGLE_KEY` | Kaggle importer | No, but the Kaggle import does not run without them |
-| `EVENTBRITE_TOKEN`, `EVENTBRITE_ORG_IDS` | Eventbrite importer | No, same as Kaggle |
 | `IMPORT_EVERY_HOURS` | Devpost timer | No, `0` means imports only from the admin page |

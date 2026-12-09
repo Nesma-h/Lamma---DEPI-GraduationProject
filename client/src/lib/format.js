@@ -38,7 +38,7 @@ export function capText(e, L) {
   return L('مكتمل', 'Full');
 }
 
-export const SOURCES = { local: ['لمّة', 'Lamma'], devpost: ['Devpost', 'Devpost'], kaggle: ['Kaggle', 'Kaggle'], eventbrite: ['Eventbrite', 'Eventbrite'] };
+export const SOURCES = { local: ['لمّة', 'Lamma'], devpost: ['Devpost', 'Devpost'], kaggle: ['Kaggle', 'Kaggle'] };
 
 // Converts an ISO time to the value a datetime-local input wants (Cairo time).
 export function toLocalInput(iso) {
