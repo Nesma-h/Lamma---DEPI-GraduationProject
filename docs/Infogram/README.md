@@ -25,4 +25,3 @@
   </sub>
 </p>
 
-<p align="center"><sub>الصورة الأصلية من غير الـ QR موجودة في نفس الفولدر باسم <code>Lamma_DEPI_Roadmap_v2.png</code>.</sub></p>
