@@ -4,7 +4,7 @@
 
 The Figma design was the starting point for the React client. The design tokens (colors, spacing, fonts) are implemented in `client/src/styles/base.css`, and the palette files are in the [`design/`](../design) folder.
 
-<p align="center"><img src="assets/logo.png" width="120" alt="Lamma logo"><br><img src="assets/hero.jpg" width="640" alt="Lamma hero"></p>
+<p align="center"><img src="logo.png" width="120" alt="Lamma logo"></p>
 
 ## Identity
 
