@@ -9,7 +9,7 @@ The Figma design was the starting point for the React client. The design tokens 
 ## Identity
 
 - **Name:** لمّة (Lamma), the Egyptian word for a friendly get-together.
-- **Logo:** three smiling figures in butter yellow, sage green and coral, standing close together (`../docs/assets/logo.svg`).
+- **Logo:** three smiling figures in butter yellow, sage green and coral, standing close together (`logo.svg`).
 - **Feeling:** calm, warm and earthy rather than cold and technical. Soft beige backgrounds, olive green as the main color, with coral and warm yellow as friendly accents.
 - **Language:** Arabic first. The layout flips between **RTL (Arabic)** and **LTR (English)** with one toggle, and the choice is remembered.
 - **Themes:** light and dark, using the same tokens.
