@@ -2,9 +2,9 @@
 
 **Figma file:** https://www.figma.com/design/9OHnZgWvX3RKKvTZtZPwpA/%D9%84%D9%85%D9%91%D8%A9?node-id=0-1&m=dev&t=OAdANwaOuvyhsMuw-1
 
-The Figma design was the starting point for the React client. The design tokens (colors, spacing, fonts) are implemented in `client/src/styles/base.css`, and the palette files are in the [`design/`](../design) folder.
+The Figma design was the starting point for the React client. The design tokens (colors, spacing, fonts) are implemented in `client/src/styles/base.css`
 
-<p align="center"><img src="logo.png" width="120" alt="Lamma logo"></p>
+<p align="center"><img src="logo.svg" width="120" alt="Lamma logo"></p>
 
 ## Identity
 
