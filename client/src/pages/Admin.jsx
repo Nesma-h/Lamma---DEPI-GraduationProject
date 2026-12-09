@@ -32,7 +32,8 @@ function Overview({ ov, reload }) {
         <h3>{L('مصادر الفعاليات', 'Event sources')}</h3>
         <p className="small mute" style={{ margin: '4px 0 12px' }}>{L('بنجيب الهاكاثونز والمسابقات من مواقع تانية عشان الناس تلاقي كل حاجة في مكان واحد. الفعاليات دي بتفتح على موقعها الأصلي للتسجيل.', 'We pull hackathons and competitions from other sites so people find everything in one place. These open on their original site for sign-up.')}</p>
         <div className="sources">
-          {Object.entries(ov.sources).map(([k, s]) => (
+          {/* Eventbrite is not listed as an event source here; its importer is unchanged on the server. */}
+          {Object.entries(ov.sources).filter(([k]) => k !== 'eventbrite').map(([k, s]) => (
             <div key={k} className="source">
               <div><b>{tx(SOURCES[k])}</b>
                 <p className="small mute">{s.last ? (s.last.ok ? L(`آخر مرة ${relTime(s.last.created_at, ar)}: +${s.last.added} جديد، ${s.last.updated} اتحدّث`, `Last run ${relTime(s.last.created_at, ar)}: +${s.last.added} new, ${s.last.updated} updated`) : L(`آخر محاولة فشلت: ${s.last.message}`, `Last run failed: ${s.last.message}`)) : L('لسه ماتشغّلش', 'Never run')}</p>
@@ -205,7 +206,7 @@ export default function Admin() {
     <section className="band"><div className="wrap">
       <span className="org-kicker">{L('لوحة الأدمن', 'ADMIN')}</span>
       <h1 style={{ fontSize: 'clamp(28px,3.4vw,42px)' }}>{L('كل حاجة تحت إيدك', 'Everything in one place')}</h1>
-      <p className="mute" style={{ marginTop: 6, maxWidth: '60ch' }}>{L('الأدمن بس هو اللي يقدر يحوّل حد لمنظّم. من هنا بتوافق على الطلبات، وبتضيف منظّمين بالإيميل، وبتجيب فعاليات من Devpost وKaggle وEventbrite.', 'Only an admin can make someone an organizer. Approve requests, add organizers by email, and import events from Devpost, Kaggle and Eventbrite here.')}</p>
+      <p className="mute" style={{ marginTop: 6, maxWidth: '60ch' }}>{L('الأدمن بس هو اللي يقدر يحوّل حد لمنظّم. من هنا بتوافق على الطلبات، وبتضيف منظّمين بالإيميل، وبتجيب فعاليات من Devpost وKaggle.', 'Only an admin can make someone an organizer. Approve requests, add organizers by email, and import events from Devpost and Kaggle here.')}</p>
       <div className="ktabs" role="tablist" style={{ margin: '20px 0', flexWrap: 'wrap' }}>
         {tabs.map(([k, l]) => <button key={k} type="button" role="tab" aria-pressed={tab === k} aria-selected={tab === k} onClick={() => setTab(k)}>{l}</button>)}
       </div>
